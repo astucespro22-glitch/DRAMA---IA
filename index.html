@@ -808,6 +808,16 @@ p strong, li strong { color: var(--ink); }
         </div>
       </div>
     </main>
+    <footer class="site-footer" style="padding:26px 0 40px;">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:center;gap:18px;">
+          <span>© 2026 ASTUCES DES PRO</span>
+          <a href="#mentions-legales" data-go-step="mentions-legales" style="display:inline;margin:0;">Mentions légales</a>
+          <a href="#confidentialite" data-go-step="confidentialite" style="display:inline;margin:0;">Politique de confidentialité</a>
+          <a href="mailto:contact@astucesdespro.com" style="display:inline;margin:0;">contact@astucesdespro.com</a>
+        </div>
+      </div>
+    </footer>
   </section>
 
   <!-- ÉTAPE 2 : MERCI CAPTURE -->
@@ -1168,10 +1178,96 @@ p strong, li strong { color: var(--ink); }
         </div>
         <div class="footer-bottom">
           <span>© 2026 ASTUCES DES PRO — DRAMA IA — LE KIT COMPLET™. Tous droits réservés.</span>
-          <span>Non affilié à Meta Inc., TikTok ou YouTube.</span>
+          <span>          <a href="#mentions-legales" data-go-step="mentions-legales" style="display:inline;margin:0 12px 0 0;">Mentions légales</a>
+          <a href="#confidentialite" data-go-step="confidentialite" style="display:inline;margin:0;">Politique de confidentialité</a> · Non affilié à Meta Inc., TikTok ou YouTube.</span>
         </div>
       </div>
     </footer>
+  </section>
+
+
+  <!-- PAGE INTERNE : MENTIONS LÉGALES -->
+  <section id="step-mentions-legales" class="funnel-step">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#capture" class="brand" data-go-step="capture">
+          <img src="data:image/jpeg;base64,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" alt="ASTUCES DES PRO" />
+          <span>ASTUCES DES PRO</span>
+        </a>
+        <a class="btn btn-outline btn-sm" href="#vente" data-go-step="vente">Retour au tunnel</a>
+      </div>
+    </header>
+    <main class="section">
+      <div class="container narrow">
+        <span class="sec-num">Informations légales</span>
+        <h1>Mentions légales</h1>
+        <div class="card" style="margin-top:24px;">
+          <h3>1. Éditeur du site</h3>
+          <p>Le présent site est édité par <strong>ASTUCES DES PRO</strong>.</p>
+          <p>E-mail de contact : <strong><a href="mailto:contact@astucesdespro.com" style="color:var(--primary);text-decoration:none;">contact@astucesdespro.com</a></strong><br />
+             WhatsApp : <strong>+229 01 94 05 87 59</strong><br />
+             Localisation : Cotonou, Bénin.</p>
+
+          <h3>2. Hébergement</h3>
+          <p>Ce site est hébergé gratuitement par <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+
+          <h3>3. Produits et paiements</h3>
+          <p>La vente et la livraison sécurisée du produit numérique <strong>DRAMA IA — LE KIT COMPLET™</strong> sont assurées via la plateforme <strong>Chariow</strong> (<em>boutique.astucesdespro.com</em>).</p>
+
+          <h3>4. Propriété intellectuelle</h3>
+          <p>L'ensemble des textes, prompts, guides, vidéos, visuels, logos et contenus présents sur ce site et dans le Kit complet Drama IA sont la propriété exclusive d'<strong>ASTUCES DES PRO</strong>. Toute reproduction, revente ou redistribution non autorisée est interdite.</p>
+
+          <h3>5. Non-affiliation &amp; résultats</h3>
+          <p>Ce site n'est affilié ni à Meta Inc. (Facebook, Instagram, WhatsApp), ni à TikTok, ni à YouTube / Google. Les résultats mentionnés ou obtenus dépendent du travail, de la régularité et de l'audience de chaque utilisateur ; aucun revenu n'est garanti.</p>
+        </div>
+        <div class="center" style="margin-top:24px;">
+          <button class="btn btn-primary" type="button" data-go-step="capture">← Retour à l'accueil</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PAGE INTERNE : POLITIQUE DE CONFIDENTIALITÉ -->
+  <section id="step-confidentialite" class="funnel-step">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#capture" class="brand" data-go-step="capture">
+          <img src="data:image/jpeg;base64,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" alt="ASTUCES DES PRO" />
+          <span>ASTUCES DES PRO</span>
+        </a>
+        <a class="btn btn-outline btn-sm" href="#vente" data-go-step="vente">Retour au tunnel</a>
+      </div>
+    </header>
+    <main class="section">
+      <div class="container narrow">
+        <span class="sec-num">Protection des données</span>
+        <h1>Politique de confidentialité</h1>
+        <div class="card" style="margin-top:24px;">
+          <h3>1. Données collectées</h3>
+          <p>Lorsque vous vous inscrivez pour recevoir notre cadeau gratuit CapCut, nous collectons uniquement les données que vous fournissez volontairement : <strong>prénom</strong> et <strong>adresse e-mail</strong>.</p>
+
+          <h3>2. Finalité de la collecte</h3>
+          <p>Ces informations sont utilisées exclusivement pour :</p>
+          <ul class="checklist">
+            <li><span class="check-dot">✓</span><span>Vous donner accès au cadeau gratuit promis (canal Telegram ASTUCES DES PRO).</span></li>
+            <li><span class="check-dot">✓</span><span>Vous envoyer des conseils, astuces et offres liés à la création vidéo avec l'IA.</span></li>
+            <li><span class="check-dot">✓</span><span>Répondre à vos demandes de support ou de garantie.</span></li>
+          </ul>
+
+          <h3>3. Outils et sous-traitants</h3>
+          <p>Les inscriptions sont gérées via <strong>Brevo</strong> (gestion de la liste d'e-mails). Les paiements et commandes sont traités directement par <strong>Chariow</strong> : nous n'avons jamais accès à vos numéros de carte bancaire ou codes secrets Mobile Money. Vos données ne sont <strong>jamais vendues ni cédées</strong> à des tiers.</p>
+
+          <h3>4. Durée de conservation &amp; désinscription</h3>
+          <p>Vos données sont conservées tant que vous restez inscrit à notre liste. Vous pouvez vous désinscrire à tout moment en un clic via le lien présent en bas de chaque e-mail.</p>
+
+          <h3>5. Vos droits &amp; contact</h3>
+          <p>Pour toute demande d'accès, de rectification ou de suppression de vos données personnelles, écrivez simplement à : <strong><a href="mailto:contact@astucesdespro.com" style="color:var(--primary);text-decoration:none;">contact@astucesdespro.com</a></strong>.</p>
+        </div>
+        <div class="center" style="margin-top:24px;">
+          <button class="btn btn-primary" type="button" data-go-step="capture">← Retour à l'accueil</button>
+        </div>
+      </div>
+    </main>
   </section>
 
   <!-- MODAL DIAGNOSTIC RAPIDE -->
@@ -1201,6 +1297,19 @@ p strong, li strong { color: var(--ink); }
     document.getElementById('go-to-sales').addEventListener('click', () => showStep('vente'));
     if (window.location.hash === '#vente') showStep('vente');
     if (window.location.hash === '#merci-capture') showStep('merci-capture');
+    // Navigation vers Mentions légales & Confidentialité + gestion du hash
+    document.querySelectorAll('[data-go-step]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const target = el.getAttribute('data-go-step');
+        if (target) {
+          e.preventDefault();
+          showStep(target);
+        }
+      });
+    });
+    if (window.location.hash === '#mentions-legales') showStep('mentions-legales');
+    if (window.location.hash === '#confidentialite') showStep('confidentialite');
+
 
     // Soumission silencieuse via iframe (empêche définitivement l'affichage du JSON brut Brevo)
     const form = document.getElementById('sib-form');
