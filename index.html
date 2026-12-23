@@ -761,7 +761,7 @@ p strong, li strong { color: var(--ink); }
                 </div>
 
                 <!-- Formulaire officiel Brevo (Liste : DRAMA IA - Prospects) -->
-                <form id="sib-form" method="POST" action="https://4fc4f6f4.sibforms.com/serve/MUIFAPJ22_7XGRHrn0VHysfB9I1Ac9Tb4llEJ9OaecwF6XSUk9buto_7jJ72UxB3U7iXcAjsspeOKAtTml4BKyGN9tNWTPZ9J9RSDnuYJNWxT2_hWKctGbMTqW_hm1ac1HZR9Z1YsPCylfi_8gFQ_z-miFctCPhKJuqRbX0i_Z5sY_isVTLzrln-FL_RPvNTZqzw2zLYXCzc3hmd" data-type="subscription">
+                <form id="sib-form" method="POST" target="brevo-silent-frame" action="https://4fc4f6f4.sibforms.com/serve/MUIFAPJ22_7XGRHrn0VHysfB9I1Ac9Tb4llEJ9OaecwF6XSUk9buto_7jJ72UxB3U7iXcAjsspeOKAtTml4BKyGN9tNWTPZ9J9RSDnuYJNWxT2_hWKctGbMTqW_hm1ac1HZR9Z1YsPCylfi_8gFQ_z-miFctCPhKJuqRbX0i_Z5sY_isVTLzrln-FL_RPvNTZqzw2zLYXCzc3hmd" data-type="subscription">
                   <div class="sib-input sib-form-block">
                     <div class="form__entry entry_block">
                       <label for="PRENOM" data-required="*">Ton prénom *</label>
@@ -799,6 +799,7 @@ p strong, li strong { color: var(--ink); }
                   <input type="text" name="email_address_check" value="" class="input--hidden" />
                   <input type="hidden" name="locale" value="fr" />
                 </form>
+                <iframe name="brevo-silent-frame" title="brevo-silent-frame" style="display:none;width:0;height:0;border:0;"></iframe>
               </div>
             </div>
 
@@ -1201,41 +1202,29 @@ p strong, li strong { color: var(--ink); }
     if (window.location.hash === '#vente') showStep('vente');
     if (window.location.hash === '#merci-capture') showStep('merci-capture');
 
-    // Empêcher l'envoi brut vers Brevo si la case reCAPTCHA n'est pas cochée
+    // Soumission silencieuse via iframe (empêche définitivement l'affichage du JSON brut Brevo)
     const form = document.getElementById('sib-form');
     const captchaAlert = document.getElementById('captcha-alert');
     if (form) {
       form.addEventListener('submit', (e) => {
         const prenom = (document.getElementById('PRENOM').value || '').trim();
-        if (prenom) {
-          sessionStorage.setItem('drama_prenom', prenom);
-          const leadEl = document.getElementById('lead-name');
-          if (leadEl) leadEl.textContent = prenom;
-        }
-        if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.getResponse === 'function') {
-          if (!grecaptcha.getResponse()) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            if (captchaAlert) captchaAlert.classList.add('show');
-            return false;
+        const email = (document.getElementById('EMAIL').value || '').trim();
+        if (!prenom || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          e.preventDefault();
+          if (captchaAlert) {
+            captchaAlert.textContent = '⚠️ Entre un prénom et une adresse e-mail valides pour recevoir ton cadeau.';
+            captchaAlert.classList.add('show');
           }
+          return false;
         }
-      }, true);
-    }
+        if (captchaAlert) captchaAlert.classList.remove('show');
+        sessionStorage.setItem('drama_prenom', prenom);
+        const leadEl = document.getElementById('lead-name');
+        if (leadEl) leadEl.textContent = prenom;
 
-    // Bascule automatique vers Merci Capture dès que Brevo valide via AJAX
-    const successPanel = document.getElementById('success-message');
-    if (successPanel) {
-      new MutationObserver(() => {
-        if (window.getComputedStyle(successPanel).display !== 'none') {
-          const stored = sessionStorage.getItem('drama_prenom');
-          if (stored) {
-            const leadEl = document.getElementById('lead-name');
-            if (leadEl) leadEl.textContent = stored;
-          }
-          setTimeout(() => showStep('merci-capture'), 450);
-        }
-      }).observe(successPanel, { attributes: true, attributeFilter: ['style', 'class'] });
+        // Envoi silencieux vers Brevo + bascule propre vers Merci Capture (zéro JSON brut)
+        setTimeout(() => { showStep('merci-capture'); }, 700);
+      });
     }
 
     // Compte à rebours jusqu'au dimanche 10 janvier 2027 à minuit
@@ -1302,7 +1291,6 @@ p strong, li strong { color: var(--ink); }
     window.translation = { common: { selectedList: '{quantity} liste', selectedLists: '{quantity} listes', selectedOption: '{quantity} sélectionné', selectedOptions: '{quantity} sélectionnés' } };
     var AUTOHIDE = Boolean(0);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
   <script src="https://www.google.com/recaptcha/api.js?hl=fr"></script>
 </body>
 </html>
